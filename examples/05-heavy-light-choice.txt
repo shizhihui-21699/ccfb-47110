@@ -1,0 +1,20 @@
+# 场景 5：同翻箱数下规避重压轻（对应 heavyLightChoice）
+# 阻挡重箱 HX 翻到列3(压重箱 HH) 无违规；翻到列2(压轻箱 LM) 产生重压轻。
+bay HL-CHOICE
+columns 3
+max-height 3
+
+column 1
+  D0 CNSHA LIGHT
+  HX PUSHA HEAVY
+
+column 2
+  LM EURO LIGHT
+
+column 3
+  HH USNY HEAVY
+
+request CNSHA LIGHT
+request PUSHA HEAVY
+request EURO LIGHT
+request USNY HEAVY

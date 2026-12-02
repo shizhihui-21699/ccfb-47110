@@ -1,0 +1,22 @@
+# 场景 3：两个同顶替组的箱子都被压住（对应 substitutionBuried）
+# 最优 2 翻：X1 翻到列3（轻压重，无重压轻），X2 翻到空列1。
+bay SUB-BURIED
+columns 3
+max-height 3
+
+column 1
+  G1 PUSHA HEAVY
+  X1 CNSHA LIGHT
+
+column 2
+  G2 PUSHA HEAVY
+  X2 CNSHA MEDIUM
+
+column 3
+  H1 USNY HEAVY
+
+request PUSHA HEAVY
+request PUSHA HEAVY
+request CNSHA LIGHT
+request CNSHA MEDIUM
+request USNY HEAVY

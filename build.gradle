@@ -1,0 +1,54 @@
+// 配箱/翻箱求解模块：零外部依赖，Java 17。
+// 常用任务：
+//   gradle compileJava          编译主代码
+//   gradle selfTest             运行零依赖自测
+//   gradle demo                 运行端到端演示
+//   gradle runCli --args='examples/06-yard-bay-sample.txt --solver multi'
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.ccfb.yard'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    // 不强制 toolchain 下载：用当前 JDK 以 --release 17 编译，产物可在 JDK 17+ 运行
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(17)
+}
+
+sourceSets {
+    main.java.srcDirs = ['src/main/java']
+    test.java.srcDirs = ['src/test/java']
+}
+
+application {
+    mainClass = 'com.ccfb.yard.app.YardCli'
+}
+
+// 自测自带 main 与断言，无需 JUnit
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = '运行 SolverSelfTest（已知最优断言 + 校验器 + 解析样例 + 随机性质）'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.ccfb.yard.test.SolverSelfTest'
+    systemProperty 'examples.dir', "${rootDir}/examples"
+}
+
+tasks.register('demo', JavaExec) {
+    group = 'application'
+    description = '运行内置演示 Demo（手工基准 + 随机规模对比）'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.ccfb.yard.app.Demo'
+    systemProperty 'examples.dir', "${rootDir}/examples"
+}

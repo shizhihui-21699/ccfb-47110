@@ -1,0 +1,20 @@
+# 场景 1：经典落列选择（对应 ExampleScenarios.classicChoice）
+# 翻阻挡箱 B2 时，翻到列3(压在同重量级 T3 上) 优于列2(压在中箱 T1 上)。
+bay CLASSIC
+columns 3
+max-height 4
+
+column 1
+  T0 CNSHA LIGHT
+  B2 PUSHA HEAVY
+
+column 2
+  T1 PUSHA MEDIUM
+
+column 3
+  T3 USNY HEAVY
+
+request CNSHA LIGHT
+request PUSHA MEDIUM
+request PUSHA HEAVY
+request USNY HEAVY

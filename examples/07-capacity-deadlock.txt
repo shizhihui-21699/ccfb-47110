@@ -1,0 +1,18 @@
+# 场景 7：容量死锁（对应 capacityDeadlock）
+# 两列均堆到上限 2，首条请求 PUSHA/重 的两个箱子都在列底被压，
+# 全场没有任何空闲堆位可翻箱 => 精确求解应判定 INFEASIBLE（CLI 退出码 2）。
+bay DEADLOCK
+columns 2
+max-height 2
+
+column 1
+  G0 PUSHA HEAVY
+  X0 CNSHA MEDIUM
+
+column 2
+  G1 PUSHA HEAVY
+  X1 USNY LIGHT
+
+request PUSHA HEAVY
+request CNSHA MEDIUM
+request USNY LIGHT

@@ -1,0 +1,16 @@
+# 场景 2：顶替规则直接消灭翻箱（对应 substitutionZero）
+# 前两条请求都是 PUSHA/重，列顶 G2 与列底 G1 同港同级可互相顶替，顺序直取。
+bay SUB-ZERO
+columns 2
+max-height 3
+
+column 1
+  G1 PUSHA HEAVY
+  G2 PUSHA HEAVY
+
+column 2
+  H1 CNSHA LIGHT
+
+request PUSHA HEAVY
+request PUSHA HEAVY
+request CNSHA LIGHT

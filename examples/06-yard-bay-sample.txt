@@ -1,0 +1,51 @@
+# 场景 6：贴近现场的多列贝位（6 列、16 箱、12 条装船顺序）
+# 含：单列堆高上限覆盖(列4上限3)、两个冷藏插座列(列3/列5)、同港同级顶替、
+#     多个被压目标与冷藏阻挡箱。可用 CLI 各求解器对比：
+#   java com.ccfb.yard.app.YardCli examples/06-yard-bay-sample.txt --solver multi
+#   java com.ccfb.yard.app.YardCli examples/06-yard-bay-sample.txt --solver auto --time-ms 3000
+bay BAY-07
+columns 6
+max-height 5
+height-limit 4=3
+reefer-columns 3,5
+
+column 1
+  A01 CNSHA LIGHT
+  A02 PUSHA HEAVY
+  A03 CNSHA MEDIUM
+
+column 2
+  B01 USNY HEAVY
+  B02 PUSHA LIGHT
+
+column 3
+  C01 PUSHA HEAVY REEFER
+  C02 CNSHA LIGHT
+  C03 PUSHA MEDIUM REEFER
+
+column 4
+  D01 EURO MEDIUM
+  D02 CNSHA HEAVY
+
+column 5
+  E01 HKG LIGHT
+  E02 PUSHA HEAVY REEFER
+
+column 6
+  F01 SGSIN MEDIUM
+  F02 USNY LIGHT
+  F03 CNSHA HEAVY
+  F04 PUSHA MEDIUM
+
+request CNSHA LIGHT
+request CNSHA MEDIUM
+request PUSHA HEAVY
+request PUSHA MEDIUM
+request USNY HEAVY
+request CNSHA HEAVY
+request EURO MEDIUM
+request HKG LIGHT
+request SGSIN MEDIUM
+request PUSHA HEAVY REEFER
+request CNSHA LIGHT
+request PUSHA LIGHT
